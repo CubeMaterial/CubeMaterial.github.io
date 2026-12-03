@@ -40,7 +40,7 @@ export default function HomePage() {
           앱 사용 중 문제, 개인정보 관련 요청, 제휴 문의는 이메일로 보내 주세요.
         </p>
         <p>
-          이메일: <ContactLine />
+          이메일: <ContactLine email={site.contactEmail} />
         </p>
         {site.githubUrl && (
           <p>

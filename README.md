@@ -30,8 +30,9 @@ Next.js 정적 export(`out/`)를 GitHub Pages에 배포합니다.
 2. `content/_template/privacy.md`를 `content/apps/<slug>/privacy.md`로 복사해 실제 수집 항목에 맞게 고칩니다.
    - `{{appName}}`, `{{developerName}}`, `{{contactEmail}}`은 빌드 때 채워집니다.
    - 이용약관·계정 삭제 안내가 필요하면 같은 폴더에 `terms.md`, `account-deletion.md`를 둡니다. 다른 이름은 `src/lib/docs.ts`의 `DOC_LABELS`에 먼저 등록해야 합니다.
-3. 출시하면 `status: "released"`와 스토어 링크를 채웁니다. 출시된 앱에 `privacy.md`가 없으면 테스트가 실패합니다.
-4. AdMob을 쓰면 `public/app-ads.txt`에 AdMob이 안내하는 줄을 추가합니다.
+3. 이 앱만 다른 문의 이메일을 쓰려면 항목에 `contactEmail`을 넣습니다. 비워 두면 사이트 기본 이메일(`CONTACT_EMAIL` 변수)을 씁니다. 앱 페이지의 고객 지원 이메일과 정책 문서의 `{{contactEmail}}`이 함께 바뀝니다.
+4. 출시하면 `status: "released"`와 스토어 링크를 채웁니다. 출시된 앱에 `privacy.md`가 없으면 테스트가 실패합니다.
+5. AdMob을 쓰면 `public/app-ads.txt`에 AdMob이 안내하는 줄을 추가합니다.
 
 ## 배포 (GitHub Pages)
 
@@ -39,7 +40,7 @@ Next.js 정적 export(`out/`)를 GitHub Pages에 배포합니다.
    - **app-ads.txt를 쓰려면 도메인 루트에 있어야 합니다.** 저장소 이름을 `<username>.github.io`로 하거나, 커스텀 도메인을 연결하세요. 일반 저장소(`<username>.github.io/<repo>/`)에서는 app-ads.txt가 인식되지 않습니다.
 2. 저장소 Settings → Pages → Source를 **GitHub Actions**로 바꿉니다.
 3. Settings → Secrets and variables → Actions → **Variables**에 추가합니다.
-   - `CONTACT_EMAIL`: 사이트에 공개할 문의 이메일
+   - `CONTACT_EMAIL`: 사이트 기본 문의 이메일 (앱별로 다르게 하려면 `src/apps.ts`의 `contactEmail`)
    - `GITHUB_PROFILE_URL`: (선택) GitHub 프로필 주소
 4. `main`에 푸시하면 `.github/workflows/deploy.yml`이 테스트 → 빌드 → 배포합니다.
 5. 스토어 콘솔의 개발자 웹사이트를 이 사이트 루트 주소로 등록합니다.

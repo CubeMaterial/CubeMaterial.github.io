@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { apps, findApp } from "@/apps";
+import { apps, contactEmailFor, findApp } from "@/apps";
 import { listDocs } from "@/lib/docs";
+import { site } from "@/site";
 import { ContactLine } from "../../ContactLine";
 
 type Params = { slug: string };
@@ -70,7 +71,7 @@ export default async function AppPage({ params }: { params: Promise<Params> }) {
 
       <h2>고객 지원</h2>
       <p>
-        문의 이메일: <ContactLine />
+        문의 이메일: <ContactLine email={contactEmailFor(app, site.contactEmail)} />
       </p>
     </article>
   );

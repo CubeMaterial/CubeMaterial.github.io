@@ -11,6 +11,8 @@ export type AppEntry = {
   iosBundleId?: string;
   playStoreUrl?: string;
   appStoreUrl?: string;
+  /** 이 앱만 다른 문의 이메일을 쓸 때 넣는다. 비우면 사이트 기본 이메일(CONTACT_EMAIL)을 쓴다. */
+  contactEmail?: string;
 };
 
 // 앱을 추가할 때: 여기에 항목을 넣고 content/apps/<slug>/privacy.md 를 만든다.
@@ -22,6 +24,7 @@ export const apps: AppEntry[] = [
     status: "coming-soon",
     platforms: ["Android", "iOS"],
     androidPackage: "com.zzer0.hff",
+    contactEmail: "changgml23@gmail.com",
   },
   {
     slug: "behealthy",
@@ -31,8 +34,21 @@ export const apps: AppEntry[] = [
     platforms: ["Android", "iOS"],
     androidPackage: "com.zzer0.behealthy",
   },
+  {
+    slug: "eatdiary",
+    name: "먹일기",
+    summary: "먹은 것을 기록하면 내 입맛에 맞춰 오늘 메뉴와 주변 식당을 추천합니다.",
+    status: "coming-soon",
+    platforms: ["Android", "iOS"],
+    androidPackage: "com.zzer0.eatdiary",
+    iosBundleId: "com.zzer0.eatdiary",
+  },
 ];
 
 export function findApp(slug: string): AppEntry | undefined {
   return apps.find((app) => app.slug === slug);
+}
+
+export function contactEmailFor(app: AppEntry, defaultEmail: string): string {
+  return app.contactEmail || defaultEmail;
 }

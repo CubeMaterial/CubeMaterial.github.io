@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
-import { apps, findApp } from "@/apps";
+import { apps, contactEmailFor, findApp } from "@/apps";
 import { DOC_LABELS, fillPlaceholders, listDocs, readDoc } from "@/lib/docs";
 import { site } from "@/site";
 
@@ -27,7 +27,7 @@ export default async function DocPage({ params }: { params: Promise<Params> }) {
   const markdown = fillPlaceholders(readDoc(slug, doc), {
     appName: app.name,
     developerName: site.developerName,
-    contactEmail: site.contactEmail || "등록 예정",
+    contactEmail: contactEmailFor(app, site.contactEmail) || "등록 예정",
   });
   const html = marked.parse(markdown, { async: false });
 
