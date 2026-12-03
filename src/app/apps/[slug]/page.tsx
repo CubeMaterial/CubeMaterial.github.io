@@ -45,29 +45,14 @@ export default async function AppPage({ params }: { params: Promise<Params> }) {
         </div>
       </div>
 
-      <dl className="facts">
-        <dt>플랫폼</dt>
-        <dd>{app.platforms.join(", ")}</dd>
-        {app.androidPackage && (
-          <>
-            <dt>Android 패키지</dt>
-            <dd><code>{app.androidPackage}</code></dd>
-          </>
+      <p className="store-links">
+        {app.platforms.includes("iOS") && (
+          <StoreLink label="App Store" href={app.appStoreUrl} />
         )}
-        {app.iosBundleId && (
-          <>
-            <dt>iOS 번들 ID</dt>
-            <dd><code>{app.iosBundleId}</code></dd>
-          </>
+        {app.platforms.includes("Android") && (
+          <StoreLink label="Google Play" href={app.playStoreUrl} />
         )}
-      </dl>
-
-      {(app.playStoreUrl || app.appStoreUrl) && (
-        <p className="store-links">
-          {app.playStoreUrl && <a className="button" href={app.playStoreUrl}>Google Play</a>}
-          {app.appStoreUrl && <a className="button" href={app.appStoreUrl}>App Store</a>}
-        </p>
-      )}
+      </p>
 
       <h2>정책 및 안내</h2>
       {docs.length > 0 ? (
@@ -86,6 +71,38 @@ export default async function AppPage({ params }: { params: Promise<Params> }) {
       <p>
         문의 이메일: <ContactLine email={contactEmailFor(app, site.contactEmail)} />
       </p>
+
+      {(app.androidPackage || app.iosBundleId) && (
+        <details className="app-ids">
+          <summary>앱 식별 정보 보기</summary>
+          <dl className="facts">
+            {app.androidPackage && (
+              <>
+                <dt>Android 패키지</dt>
+                <dd><code>{app.androidPackage}</code></dd>
+              </>
+            )}
+            {app.iosBundleId && (
+              <>
+                <dt>iOS 번들 ID</dt>
+                <dd><code>{app.iosBundleId}</code></dd>
+              </>
+            )}
+          </dl>
+        </details>
+      )}
     </article>
+  );
+}
+
+/** 링크가 있으면 스토어 버튼, 없으면 "준비 중" 표시 */
+function StoreLink({ label, href }: { label: string; href?: string }) {
+  if (!href) {
+    return <span className="button button-disabled" aria-disabled="true">{label} 준비 중</span>;
+  }
+  return (
+    <a className="button" href={href} target="_blank" rel="noopener noreferrer">
+      {label}에서 받기
+    </a>
   );
 }

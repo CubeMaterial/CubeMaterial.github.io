@@ -169,7 +169,14 @@ code {
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
 
-.store-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.store-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 0; }
+.button-disabled { background: var(--surface-2); color: var(--muted); border-color: var(--border); cursor: default; }
+.button-disabled:hover { background: var(--surface-2); }
+
+.app-ids { margin-top: 36px; color: var(--muted); font-size: 0.9rem; }
+.app-ids summary { cursor: pointer; width: fit-content; }
+.app-ids summary:hover { color: var(--text); }
+.app-ids .facts { margin: 12px 0 0; }
 .doc-list { padding-left: 1.2em; }
 
 /* policy documents */
