@@ -29,10 +29,11 @@ export const apps: AppEntry[] = [
   {
     slug: "behealthy",
     name: "건강해지자!",
-    summary: "수면·걸음 수·생활 습관을 기기 안에서 기록하고 건강 위험 신호를 살펴봅니다.",
+    summary: "수면·걸음 수·생활 습관을 기기 안에서 기록하고 건강 위험도를 참고용으로 확인합니다.",
     status: "coming-soon",
     platforms: ["Android", "iOS"],
     androidPackage: "com.zzer0.behealthy",
+    iosBundleId: "com.zzer0.behealthy",
   },
   {
     slug: "eatdiary",

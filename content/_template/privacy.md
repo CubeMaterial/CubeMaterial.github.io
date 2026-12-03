@@ -45,7 +45,16 @@ Google의 데이터 처리 방식: <https://policies.google.com/technologies/par
 
 본 방침이 변경되면 이 페이지를 통해 공지합니다.
 
-## 8. 운영자 및 문의처
+## 8. 개인정보 보호책임자 및 문의처
 
-- 운영자: {{developerName}}
+- 개인정보 보호책임자: {{developerName}}
 - 이메일: {{contactEmail}}
+
+## 9. 권익침해 구제방법
+
+개인정보 침해에 대한 상담이나 신고가 필요하면 아래 기관에 문의할 수 있습니다.
+
+- 개인정보분쟁조정위원회: 1833-6972 (<https://www.kopico.go.kr>)
+- 개인정보침해신고센터: 118 (<https://privacy.kisa.or.kr>)
+- 대검찰청: 1301 (<https://www.spo.go.kr>)
+- 경찰청: 182 (<https://ecrm.police.go.kr>)

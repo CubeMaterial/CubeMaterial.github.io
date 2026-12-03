@@ -101,7 +101,9 @@ code {
 .prose h2 { font-size: 1.2rem; margin: 32px 0 8px; }
 .prose h3 { font-size: 1.05rem; margin: 24px 0 8px; }
 .prose table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
-.prose th, .prose td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+.prose th, .prose td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+/* 좁은 화면에서 셀이 글자 단위로 쪼개지지 않게 하고, 넘치면 표 안에서 가로 스크롤한다. */
+.prose th, .prose td { overflow-wrap: normal; min-width: 6em; }
 .prose blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--border); color: var(--muted); }
 
 @media (max-width: 480px) {
