@@ -33,7 +33,7 @@ export default async function DocPage({ params }: { params: Promise<Params> }) {
 
   return (
     <article className="section">
-      <p className="eyebrow">
+      <p className="back-link">
         <Link href={`/apps/${slug}/`}>← {app.name}</Link>
       </p>
       <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />

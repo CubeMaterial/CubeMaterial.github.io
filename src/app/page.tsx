@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { apps, type AppStatus } from "@/apps";
 import { AppIcon } from "@/components/AppIcon";
-import { LogoMark } from "@/components/LogoMark";
 import { site } from "@/site";
 import { ContactLine } from "./ContactLine";
 
@@ -15,13 +14,8 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <span className="hero-logo">
-          <LogoMark size={64} />
-        </span>
-        <p className="eyebrow">Indie App Developer</p>
         <h1>{site.developerName}</h1>
-        <p className="lead">{site.tagline}</p>
-        <p>{site.intro}</p>
+        <p className="hero-intro">{site.intro}</p>
         <div className="hero-actions">
           <Link href="/#apps" className="button">
             앱 둘러보기

@@ -34,7 +34,7 @@ export default async function AppPage({ params }: { params: Promise<Params> }) {
 
   return (
     <article className="section">
-      <p className="eyebrow">
+      <p className="back-link">
         <Link href="/#apps">← 앱 목록</Link>
       </p>
       <div className="app-hero">
@@ -95,14 +95,15 @@ export default async function AppPage({ params }: { params: Promise<Params> }) {
   );
 }
 
-/** 링크가 있으면 스토어 버튼, 없으면 "준비 중" 표시 */
+/** 링크가 있으면 스토어 버튼, 없으면 버튼이 아닌 "출시 준비 중" 안내 */
 function StoreLink({ label, href }: { label: string; href?: string }) {
   if (!href) {
-    return <span className="button button-disabled" aria-disabled="true">{label} 준비 중</span>;
+    return <span className="store-pending">{label} 출시 준비 중</span>;
   }
   return (
     <a className="button" href={href} target="_blank" rel="noopener noreferrer">
       {label}에서 받기
+      <span className="sr-only"> (새 탭에서 열림)</span>
     </a>
   );
 }
