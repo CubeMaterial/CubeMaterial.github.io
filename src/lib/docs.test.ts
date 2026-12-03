@@ -39,10 +39,21 @@ test("fillPlaceholders는 값을 채우고 모르는 이름이면 실패한다",
 });
 
 test("앱 문의 이메일은 앱 값이 있으면 그것을, 없으면 기본값을 쓴다", () => {
-  const base: AppEntry = { slug: "demo", name: "데모", summary: "", status: "coming-soon", platforms: ["Android"] };
+  const base: AppEntry = {
+    slug: "demo",
+    name: "데모",
+    summary: "",
+    status: "coming-soon",
+    platforms: ["Android"],
+    accent: "#000000",
+  };
   assert.equal(contactEmailFor(base, "default@example.com"), "default@example.com");
   assert.equal(
     contactEmailFor({ ...base, contactEmail: "app@example.com" }, "default@example.com"),
     "app@example.com",
   );
+});
+
+test("앱 색은 #rrggbb 형식이다", () => {
+  for (const app of apps) assert.match(app.accent, /^#[0-9a-f]{6}$/i, app.slug);
 });

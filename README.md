@@ -1,4 +1,4 @@
-# g0dzer0 개발자 사이트
+# G0dZer0 개발자 사이트
 
 개발자 소개와 앱별 개인정보처리방침·지원 페이지, `app-ads.txt`를 제공하는 정적 사이트입니다.
 Next.js 정적 export(`out/`)를 GitHub Pages에 배포합니다.
@@ -26,7 +26,8 @@ Next.js 정적 export(`out/`)를 GitHub Pages에 배포합니다.
 
 ## 앱 추가하기
 
-1. `src/apps.ts`에 항목을 추가합니다. `slug`가 URL이 됩니다.
+1. `src/apps.ts`에 항목을 추가합니다. `slug`가 URL이 되고, `accent`는 카드와 앱 페이지에 쓰는 앱 색(아이콘의 대표 색)입니다.
+   - 아이콘은 `public/apps/<slug>/icon.png`(256px 정사각형)에 둡니다. Flutter 프로젝트의 1024px 아이콘을 `sips -Z 256 <원본> --out public/apps/<slug>/icon.png`로 줄이면 됩니다. 없으면 앱 색 바탕에 첫 글자가 나옵니다.
 2. `content/_template/privacy.md`를 `content/apps/<slug>/privacy.md`로 복사해 실제 수집 항목에 맞게 고칩니다.
    - `{{appName}}`, `{{developerName}}`, `{{contactEmail}}`은 빌드 때 채워집니다.
    - 이용약관·계정 삭제 안내가 필요하면 같은 폴더에 `terms.md`, `account-deletion.md`를 둡니다. 다른 이름은 `src/lib/docs.ts`의 `DOC_LABELS`에 먼저 등록해야 합니다.
@@ -46,3 +47,10 @@ Next.js 정적 export(`out/`)를 GitHub Pages에 배포합니다.
 5. 스토어 콘솔의 개발자 웹사이트를 이 사이트 루트 주소로 등록합니다.
 
 로컬에서 이메일을 넣어 확인하려면 `NEXT_PUBLIC_CONTACT_EMAIL=me@example.com npm run build`처럼 실행합니다.
+
+## 디자인 메모
+
+- 색은 `src/app/globals.css`의 `:root` 변수에 모여 있습니다. 보라빛 은색 바탕(`--silver`)에 보라 강조색(`--accent`)을 씁니다.
+- 로고는 `src/components/LogoMark.tsx`, 파비콘은 `src/app/icon.svg`로 같은 모양입니다.
+- 링크 공유 이미지는 `src/app/opengraph-image.png`(1200×630) 고정 파일입니다. 로고나 이름을 바꾸면 이 이미지도 다시 만들어야 합니다.
+- 글꼴은 `pretendard` 패키지를 사이트에 함께 배포합니다(외부 CDN을 쓰지 않음).

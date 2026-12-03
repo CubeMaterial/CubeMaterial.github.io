@@ -1,5 +1,6 @@
 export const site = {
-  developerName: "g0dzer0",
+  developerName: "G0dZer0",
+  url: "https://cubematerial.github.io",
   tagline: "혼자 만들고, 오래 고치는 1인 앱 개발자",
   intro:
     "Flutter로 모바일 앱을, Unity로 게임을 만듭니다. 이 사이트에서 출시한 앱의 소개와 개인정보처리방침, 문의처를 안내합니다.",

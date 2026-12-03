@@ -11,11 +11,14 @@ export type AppEntry = {
   iosBundleId?: string;
   playStoreUrl?: string;
   appStoreUrl?: string;
+  /** 카드와 앱 페이지에 쓰는 앱 고유 색. 아이콘의 대표 색을 고른다. */
+  accent: string;
   /** 이 앱만 다른 문의 이메일을 쓸 때 넣는다. 비우면 사이트 기본 이메일(CONTACT_EMAIL)을 쓴다. */
   contactEmail?: string;
 };
 
-// 앱을 추가할 때: 여기에 항목을 넣고 content/apps/<slug>/privacy.md 를 만든다.
+// 앱을 추가할 때: 여기에 항목을 넣고 content/apps/<slug>/privacy.md 와
+// public/apps/<slug>/icon.png(256px 정사각형)를 만든다.
 export const apps: AppEntry[] = [
   {
     slug: "hff",
@@ -24,6 +27,7 @@ export const apps: AppEntry[] = [
     status: "coming-soon",
     platforms: ["Android", "iOS"],
     androidPackage: "com.zzer0.hff",
+    accent: "#e0782f",
     contactEmail: "changgml23@gmail.com",
   },
   {
@@ -34,6 +38,7 @@ export const apps: AppEntry[] = [
     platforms: ["Android", "iOS"],
     androidPackage: "com.zzer0.behealthy",
     iosBundleId: "com.zzer0.behealthy",
+    accent: "#1c9bb5",
   },
   {
     slug: "eatdiary",
@@ -43,6 +48,7 @@ export const apps: AppEntry[] = [
     platforms: ["Android", "iOS"],
     androidPackage: "com.zzer0.eatdiary",
     iosBundleId: "com.zzer0.eatdiary",
+    accent: "#2f6b4f",
   },
 ];
 

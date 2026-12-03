@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { apps, contactEmailFor, findApp } from "@/apps";
+import { appIconUrl } from "@/lib/assets";
 import { listDocs } from "@/lib/docs";
 import { site } from "@/site";
+import { AppIcon } from "@/components/AppIcon";
 import { ContactLine } from "../../ContactLine";
 
 type Params = { slug: string };
@@ -16,7 +18,13 @@ export function generateStaticParams(): Params[] {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const app = findApp((await params).slug);
-  return { title: app?.name, description: app?.summary };
+  if (!app) return {};
+  const icon = appIconUrl(app.slug);
+  return {
+    title: app.name,
+    description: app.summary,
+    openGraph: { title: app.name, description: app.summary, images: icon ? [icon] : undefined },
+  };
 }
 
 export default async function AppPage({ params }: { params: Promise<Params> }) {
@@ -29,8 +37,13 @@ export default async function AppPage({ params }: { params: Promise<Params> }) {
       <p className="eyebrow">
         <Link href="/#apps">← 앱 목록</Link>
       </p>
-      <h1>{app.name}</h1>
-      <p className="lead">{app.summary}</p>
+      <div className="app-hero">
+        <AppIcon app={app} size={88} />
+        <div>
+          <h1>{app.name}</h1>
+          <p className="lead">{app.summary}</p>
+        </div>
+      </div>
 
       <dl className="facts">
         <dt>플랫폼</dt>
