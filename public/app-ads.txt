@@ -1,0 +1,4 @@
+# app-ads.txt for g0dzer0
+# AdMob 콘솔 > 앱 > app-ads.txt 설정 안내에 나오는 줄을 아래에 그대로 붙여 넣는다.
+# 형식: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# 스토어(Google Play / App Store)의 "개발자 웹사이트"가 이 사이트 루트 도메인이어야 크롤링된다.
