@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { apps, type AppStatus } from "@/apps";
 import { AppIcon } from "@/components/AppIcon";
+import { visibleGames } from "@/games";
+import { gameThumbUrl } from "@/lib/assets";
 import { site } from "@/site";
 import { ContactLine } from "./ContactLine";
 
@@ -53,6 +55,47 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+
+      {visibleGames.length > 0 && (
+        <section id="games" className="section">
+          <h2>웹게임</h2>
+          <ul className="app-grid">
+            {visibleGames.map((game) => {
+              const thumb = gameThumbUrl(game.slug);
+              return (
+                <li key={game.slug}>
+                  <a
+                    href={game.playUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="app-card game-card"
+                    style={{ "--app-accent": game.accent } as CSSProperties}
+                  >
+                    {thumb ? (
+                      // 정적 export라 next/image 최적화를 쓰지 않는다.
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={thumb} alt="" className="game-thumb" loading="lazy" />
+                    ) : (
+                      <span className="game-thumb game-thumb-fallback" aria-hidden="true">
+                        {game.name}
+                      </span>
+                    )}
+                    <span className="game-card-body">
+                      <strong>{game.name}</strong>
+                      <span className="muted">{game.summary}</span>
+                      {game.credit && <span className="game-credit">{game.credit}</span>}
+                      <span className="platforms">{game.genre}</span>
+                      <span className="game-play">
+                        {game.host}에서 플레이 →<span className="sr-only"> (새 탭에서 열림)</span>
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       <section id="contact" className="section">
         <h2>문의</h2>

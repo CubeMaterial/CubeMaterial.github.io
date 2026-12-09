@@ -13,3 +13,9 @@ export function appIconUrl(slug: string): string | null {
   const publicPath = `/apps/${slug}/icon.png`;
   return existsSync(path.join(process.cwd(), "public", publicPath)) ? assetUrl(publicPath) : null;
 }
+
+/** public/games/<slug>/thumb.jpg 가 있으면 그 URL, 없으면 null */
+export function gameThumbUrl(slug: string): string | null {
+  const publicPath = `/games/${slug}/thumb.jpg`;
+  return existsSync(path.join(process.cwd(), "public", publicPath)) ? assetUrl(publicPath) : null;
+}
